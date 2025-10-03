@@ -11,3 +11,9 @@ https://str-ical2json.fly.dev/
 ```
 uv run python app/main.py
 ```
+
+### testing
+
+```
+uv run pytest tests/ -v
+```
