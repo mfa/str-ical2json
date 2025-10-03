@@ -142,7 +142,4 @@ async def ical2json(street: str, streetnr: str, ctx: Context):
 
 
 if __name__ == "__main__":
-    mcp.run(
-        transport="http",
-        host="0.0.0.0",
-    )
+    mcp.run(transport="streamable-http", host="0.0.0.0", port=8000)
