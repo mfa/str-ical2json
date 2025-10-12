@@ -1,5 +1,5 @@
 import pytest
-from fastmcp.exceptions import ClientError
+from fastmcp.exceptions import ToolError
 
 
 @pytest.mark.asyncio
@@ -27,12 +27,12 @@ async def test_valid_street_exact_match(client):
         result = await client.call_tool(
             "stuttgart_ical2json", {"street": "Aachener Str.", "streetnr": "1"}
         )
-        assert isinstance(result, list)
-        assert len(result) > 0
+        assert result.content is not None
+        assert len(result.content) > 0
         # TextContent has a 'text' attribute that contains the JSON
         import json
 
-        content = json.loads(result[0].text)
+        content = json.loads(result.content[0].text)
         assert "street" in content
         assert "streetnr" in content
         assert "dates" in content
@@ -48,11 +48,11 @@ async def test_normalized_street_name(client):
         result = await client.call_tool(
             "stuttgart_ical2json", {"street": "Aachener Straße", "streetnr": "1"}
         )
-        assert isinstance(result, list)
-        assert len(result) > 0
+        assert result.content is not None
+        assert len(result.content) > 0
         import json
 
-        content = json.loads(result[0].text)
+        content = json.loads(result.content[0].text)
         # Should be normalized to "Aachener Str."
         assert content["street"] == "Aachener Str."
         assert content["streetnr"] == "1"
@@ -65,11 +65,11 @@ async def test_fuzzy_match_street_name(client):
         result = await client.call_tool(
             "stuttgart_ical2json", {"street": "Aachenr Str.", "streetnr": "1"}
         )
-        assert isinstance(result, list)
-        assert len(result) > 0
+        assert result.content is not None
+        assert len(result.content) > 0
         import json
 
-        content = json.loads(result[0].text)
+        content = json.loads(result.content[0].text)
         # Should match to "Aachener Str."
         assert content["street"] == "Aachener Str."
 
@@ -78,7 +78,7 @@ async def test_fuzzy_match_street_name(client):
 async def test_invalid_street_number(client):
     """Test with an invalid street number."""
     async with client:
-        with pytest.raises(ClientError) as exc_info:
+        with pytest.raises(ToolError) as exc_info:
             await client.call_tool(
                 "stuttgart_ical2json", {"street": "Aachener Str.", "streetnr": "999"}
             )
@@ -91,7 +91,7 @@ async def test_invalid_street_number(client):
 async def test_invalid_street_name(client):
     """Test with a completely invalid street name."""
     async with client:
-        with pytest.raises(ClientError) as exc_info:
+        with pytest.raises(ToolError) as exc_info:
             await client.call_tool(
                 "stuttgart_ical2json",
                 {"street": "NonexistentStreetXYZ", "streetnr": "1"},

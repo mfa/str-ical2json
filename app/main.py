@@ -4,7 +4,7 @@ from pathlib import Path
 
 import httpx
 from fastmcp import Context, FastMCP
-from Levenshtein import distance as levenshtein_distance
+from rapidfuzz.distance import Levenshtein
 
 mcp = FastMCP(
     name="ical2json Stuttgart",
@@ -56,8 +56,8 @@ def find_closest_streets(
     distances = []
     for valid_street in VALID_STREETS.keys():
         # Compare both original and normalized versions
-        dist_original = levenshtein_distance(street_name.lower(), valid_street.lower())
-        dist_normalized = levenshtein_distance(
+        dist_original = Levenshtein.distance(street_name.lower(), valid_street.lower())
+        dist_normalized = Levenshtein.distance(
             normalized_input.lower(), valid_street.lower()
         )
         dist = min(dist_original, dist_normalized)

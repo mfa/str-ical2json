@@ -1,4 +1,4 @@
 fastmcp
 httpx
 uvicorn
-python-Levenshtein
+rapidfuzz
