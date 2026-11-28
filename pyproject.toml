@@ -1,9 +1,9 @@
 [project]
 name = "ical2json"
 version = "0.1.0"
-requires-python = ">=3.13"
+requires-python = ">=3.15"
 dependencies = [
-    "fastmcp",
+    "fastmcp>=4.2.6",
     "httpx>=0.28.1",
     "rapidfuzz>=3.0.0",
 ]

@@ -9,7 +9,6 @@ from rapidfuzz.distance import Levenshtein
 mcp = FastMCP(
     name="ical2json Stuttgart",
     instructions="This server provides the next waste retrieval dates for the city of Stuttgart as json.",
-    stateless_http=True,
 )
 
 # Load valid streets and numbers
@@ -142,4 +141,4 @@ async def ical2json(street: str, streetnr: str, ctx: Context):
 
 
 if __name__ == "__main__":
-    mcp.run(transport="streamable-http", host="0.0.0.0", port=8000)
+    mcp.run(transport="streamable-http", host="0.0.0.0", port=8000, stateless_http=True)

@@ -12,10 +12,7 @@ kill_timeout = '5s'
   auto_rollback = true
 
 [build]
-  builtin = 'python'
-
-[build.settings]
-  pythonbase = "3-slim"
+  builder = 'heroku/builder:24'
 
 [http_service]
   internal_port = 8000

@@ -16,7 +16,7 @@ def run_server():
 
     from main import mcp
 
-    mcp.run(transport="streamable-http", host="127.0.0.1", port=8000)
+    mcp.run(transport="streamable-http", host="127.0.0.1", port=8000, stateless_http=True)
 
 
 @pytest.fixture(scope="session")

@@ -3,11 +3,14 @@ from fastmcp.exceptions import ToolError
 
 
 @pytest.mark.asyncio
-async def test_ping(client):
-    """Test that the server responds to ping."""
+async def test_connect(client):
+    """Test that the client connects using the latest protocol version.
+
+    (`ping` was removed in protocol version 2026-07-28.)
+    """
     async with client:
-        result = await client.ping()
-        assert result is not None
+        assert client.is_connected()
+        assert client.protocol_version == "2026-07-28"
 
 
 @pytest.mark.asyncio
